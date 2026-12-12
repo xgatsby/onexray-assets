@@ -1,0 +1,15 @@
+# Source declarations only. Obtain datasets under their respective licenses.
+geoip:
+  provider: MaxMind GeoLite2 Country CSV
+  required_files:
+    - GeoLite2-Country-Blocks-IPv4.csv
+    - GeoLite2-Country-Blocks-IPv6.csv
+  input_directory: data/geoip/source
+  license_note: "User must obtain and use source data under provider terms."
+geosite:
+  provider: curated
+  input_file: data/geosite/source/jp-domains.txt
+  policy: "One domain per line; record provenance before production inclusion."
+dns_observations:
+  enabled: false
+  policy: "Observations are evidence snapshots, not authoritative GeoIP records."

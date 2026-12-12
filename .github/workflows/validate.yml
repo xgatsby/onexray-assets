@@ -1,0 +1,36 @@
+name: Validate JP pipeline
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "23 4 1 * *"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Validate repository data
+        run: python scripts/validate.py
+      - name: Build intermediates when provider CSVs are present
+        shell: bash
+        run: |
+          if [[ -f data/geoip/source/GeoLite2-Country-Blocks-IPv4.csv && -f data/geoip/source/GeoLite2-Country-Blocks-IPv6.csv ]]; then
+            python scripts/build_jp.py
+            python scripts/validate.py
+          else
+            echo "GeoLite2 source CSVs not present; build skipped by design."
+          fi

@@ -1,0 +1,9 @@
+target_country: JP
+scope:
+  geoip: country
+  geosite: curated-domains
+  city_database: deferred
+outputs:
+  interim_text: true
+  xray_dat: false
+  singbox_srs: false
