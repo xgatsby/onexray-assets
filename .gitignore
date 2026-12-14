@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+data/jp/raw/*.csv
+data/jp/raw/*.gz
+!data/jp/raw/.gitkeep
+
+# Build artifacts (keep normalized output)
+build/jp/compiled/*.dat
+build/jp/validators/*.txt
+build/jp/reports/*.json
+!build/jp/*/.gitkeep
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Environment
+.env
+.env.local
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Databases (too large for git)
+*.mmdb
+*.csv.gz
+!samples/*.mmdb
+!samples/*.csv
+
+# Keep empty directories
+!**/.gitkeep
