@@ -22,7 +22,7 @@ REM Configure git
 echo.
 echo Configuring git user...
 git config user.name "xgatsby"
-git config user.email "your-email@example.com"
+git config user.email "24rizkiramadhanlubis@gmail.com"
 echo ✅ Git configured
 echo.
 echo NOTE: Update email in sync-and-push.bat with your actual email
