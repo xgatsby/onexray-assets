@@ -33,7 +33,7 @@ cd /d "d:\GeoIP&GeoSites_db\onexray-assets"
 echo.
 echo Configuring git...
 git config user.name "xgatsby"
-git config user.email "your-email@example.com"
+git config user.email "24rizkiramadhanlubis@gmail.com"
 
 echo.
 echo Adding all files...
