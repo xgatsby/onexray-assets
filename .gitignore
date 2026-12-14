@@ -41,15 +41,29 @@ htmlcov/
 .DS_Store
 
 # Project specific
+<<<<<<< HEAD
+=======
+# Keep example/template files, ignore actual data
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 data/jp/raw/*.csv
 data/jp/raw/*.gz
 !data/jp/raw/.gitkeep
 
+<<<<<<< HEAD
 # Build artifacts (keep normalized output)
 build/jp/compiled/*.dat
 build/jp/validators/*.txt
 build/jp/reports/*.json
 !build/jp/*/.gitkeep
+=======
+# Keep build structure but ignore large output files
+# We want to include the final dbip-jp.txt as it's the product
+# build/jp/normalized/dbip-jp.txt - actually include this
+build/jp/compiled/*.dat
+build/jp/validators/*.txt
+build/jp/reports/*.json
+!build/jp/*/  .gitkeep
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 
 # Logs
 *.log
@@ -71,8 +85,16 @@ Thumbs.db
 # Databases (too large for git)
 *.mmdb
 *.csv.gz
+<<<<<<< HEAD
+=======
+# Except small samples
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 !samples/*.mmdb
 !samples/*.csv
 
 # Keep empty directories
+<<<<<<< HEAD
 !**/.gitkeep
+=======
+!**/.gitkeep
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)

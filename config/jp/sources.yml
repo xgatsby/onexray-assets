@@ -1,0 +1,72 @@
+version: "1.0"
+
+geoip:
+  primary:
+    name: "DB-IP Lite Country IPv4"
+    provider: "db-ip"
+    dataset: "country"
+    url: "https://download.db-ip.com/free/dbip-country-lite-2024-01.csv.gz"
+    # Note: URL contains date, must be updated monthly
+    checksum_url: "https://download.db-ip.com/free/dbip-country-lite-2024-01.csv.gz.sha256"
+    license: "CC BY 4.0"
+    attribution: "IP geolocation by DB-IP (https://db-ip.com)"
+    country_code: "JP"
+    ip_version: 4
+    update_schedule: "monthly"
+  
+  validators:
+    - name: "IP66"
+      format: "mmdb"
+      url: "https://ip66.dev/download/ip66.mmdb"
+      license: "Check https://ip66.dev/license"
+      role: "cross-validation"
+    
+    - name: "GeoLite2-Country"
+      provider: "maxmind"
+      distribution: "wp-statistics"
+      format: "mmdb"
+      url: "https://github.com/wp-statistics/GeoLite2-City/raw/master/GeoLite2-Country.mmdb"
+      license: "CC BY-SA 4.0"
+      attribution: "MaxMind GeoLite2"
+      role: "cross-validation"
+
+geosite:
+  categories:
+    jp:
+      sources:
+        - provider: "v2fly"
+          repo: "https://github.com/v2fly/domain-list-community"
+          commit: "PINNED_COMMIT_SHA"  # To be filled during implementation
+          categories:
+            - "category-bank-jp"
+            - "category-ntp-jp"
+          license: "MIT"
+    
+    geo-jp:
+      sources:
+        - provider: "team-cloudchaser"
+          repo: "https://github.com/team-cloudchaser/domain-db"
+          commit: "PINNED_COMMIT_SHA"  # To be filled during implementation
+          file: "source/geo-jp"
+          license: "MIT (verify data source licenses)"
+
+compiler:
+  geoip:
+    tool: "v2fly/geoip"
+    version: "PINNED_VERSION"  # To be determined during implementation
+  
+  geosite:
+    tool: "v2fly/domain-list-community"
+    version: "PINNED_VERSION"  # To be determined during implementation
+  
+  xray_core_test_version: "PINNED_VERSION"  # For integration testing
+
+targets:
+  clients:
+    - name: "V2RayNG"
+      version: "TBD"  # To be tested during implementation
+      reference_syntax: "ext:geoip-jp.dat:jp"
+    
+    - name: "Exclave"
+      version: "TBD"  # To be tested during implementation
+      reference_syntax: "ext:geoip-jp.dat:jp"

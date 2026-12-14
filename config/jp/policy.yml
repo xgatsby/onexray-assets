@@ -1,0 +1,72 @@
+version: "1.0"
+
+quality_gates:
+  geoip:
+    validation:
+      # Minimum coverage from validators (to be tuned after baseline)
+      # These thresholds define the minimum percentage of IP ranges that must be
+      # confirmed by validator sources to pass the quality gate
+      min_ip66_coverage: 0.80
+      min_geolite2_coverage: 0.80
+      
+      # Maximum change from previous release (flag for review)
+      # Triggers review if the number of IP prefixes changes by more than this percentage
+      max_prefix_change_percent: 0.20
+      
+      # Fail build if no JP prefixes found
+      # Ensures we always have at least some valid Japan IP ranges
+      min_prefix_count: 1
+      
+      # Validator availability
+      # Allow partial validation - proceed if at least one validator is available
+      require_all_validators: false
+      require_at_least_one_validator: true
+    
+    compilation:
+      # Must pass protobuf validation
+      # Ensures the generated .dat file is structurally valid
+      require_valid_protobuf: true
+      
+      # Must load in Xray Core
+      # Verifies compatibility with target proxy software
+      require_xray_load_test: true
+      
+      # Must contain only IPv4
+      # Enforces IPv4-only scope (no IPv6 entries allowed)
+      allow_ipv6: false
+  
+  geosite:
+    validation:
+      # Categories must exist
+      # Ensures both required domain categories are present in the output
+      required_categories:
+        - "jp"
+        - "geo-jp"
+      
+      # Minimum domains per category
+      # Each category must contain at least this many domain entries
+      min_domains_per_category: 1
+      
+      # Maximum change from previous release
+      # Triggers review if domain count changes exceed this threshold
+      max_domain_change_percent: 0.30
+    
+    compilation:
+      # Must pass protobuf validation
+      require_valid_protobuf: true
+      
+      # Must load in Xray Core
+      require_xray_load_test: true
+
+release:
+  # Only create release if all quality gates pass
+  # Pipeline will fail if any gate does not meet its threshold
+  require_all_gates_pass: true
+  
+  # Create PR instead of direct release on updates
+  # Updates are reviewed before merging to main branch
+  update_via_pr: true
+  
+  # Skip release if no changes detected
+  # Avoids unnecessary releases when upstream data hasn't changed
+  skip_no_change_release: true

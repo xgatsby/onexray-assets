@@ -1,0 +1,169 @@
+# GeoSite Category Allowlist Configuration
+# 
+# This file defines which GeoSite categories are approved for inclusion in the
+# Japan geodata pipeline. Only categories listed here will be fetched, validated,
+# and compiled into the final geosite-jp.dat artifact.
+#
+# Purpose:
+#   - Prevent unreviewed or unwanted categories from entering the pipeline
+#   - Provide explicit control over what domain categories are included
+#   - Document the rationale for including each category
+#   - Enable easy auditing of category sources
+#
+# Version: 1.0
+
+version: "1.0"
+
+# =============================================================================
+# CATEGORY APPROVAL PROCESS
+# =============================================================================
+#
+# Before adding a new category to this allowlist, ensure the following:
+#
+# 1. SOURCE VERIFICATION
+#    - Verify the category exists in the upstream repository
+#    - Confirm the category is actively maintained
+#    - Review the domain list for accuracy and relevance
+#
+# 2. LICENSE COMPLIANCE
+#    - Confirm the upstream license permits redistribution
+#    - Ensure attribution requirements are documented in sources.yml
+#    - Verify no commercial restrictions apply
+#
+# 3. USE CASE VALIDATION
+#    - Document the specific routing use case for this category
+#    - Confirm the category serves Japan-specific routing needs
+#    - Verify the category doesn't duplicate existing categories
+#
+# 4. QUALITY REVIEW
+#    - Test the category with sample configurations
+#    - Verify domain rules are well-formed and valid
+#    - Check for unexpected side effects on routing
+#
+# 5. DOCUMENTATION UPDATE
+#    - Add rationale comment in this file (see examples below)
+#    - Update README.md with new category usage examples
+#    - Document any special configuration requirements
+#
+# To propose a new category:
+#   1. Create a Pull Request adding the category to this file
+#   2. Include rationale in the PR description
+#   3. Provide test results showing successful compilation
+#   4. Await maintainer review and approval
+#
+# =============================================================================
+
+# Categories from V2Fly domain-list-community
+# Source: https://github.com/v2fly/domain-list-community
+v2fly_categories:
+  # Category: category-bank-jp
+  # Rationale: Japanese banking and financial service domains that require
+  #            Japan-based routing for security and regulatory compliance.
+  #            Many banks block access from non-Japanese IPs.
+  # Examples: mizuhobank.co.jp, smbc.co.jp, bk.mufg.jp
+  # Added: 2024-01 (Initial pipeline setup)
+  - name: "category-bank-jp"
+    enabled: true
+    priority: high
+    description: "Japanese banking and financial services"
+    use_cases:
+      - "Accessing Japanese bank websites from abroad"
+      - "Mobile banking apps requiring Japan IP"
+      - "Financial transaction portals"
+    
+  # Category: category-ntp-jp
+  # Rationale: Japanese Network Time Protocol servers for accurate time
+  #            synchronization with Japan Standard Time (JST).
+  # Examples: ntp.nict.jp, ntp.jst.mfeed.ad.jp
+  # Added: 2024-01 (Initial pipeline setup)
+  - name: "category-ntp-jp"
+    enabled: true
+    priority: medium
+    description: "Japanese NTP time servers"
+    use_cases:
+      - "Time synchronization for Japan-based applications"
+      - "Ensuring accurate JST timestamps"
+      - "Network time protocol routing"
+
+  # TEMPLATE FOR NEW CATEGORIES:
+  # - name: "category-name-jp"
+  #   enabled: true  # Set to false to disable without removing
+  #   priority: high|medium|low  # Routing priority level
+  #   description: "Brief description of category purpose"
+  #   use_cases:
+  #     - "Use case 1"
+  #     - "Use case 2"
+  #   notes: "Any special considerations or warnings"
+  #   added_date: "YYYY-MM"
+  #   added_by: "GitHub username or PR number"
+
+# Categories from Team CloudChaser domain-db
+# Source: https://github.com/team-cloudchaser/domain-db
+cloudchaser_categories:
+  # Category: geo-jp
+  # Rationale: Comprehensive list of geo-restricted Japanese services including
+  #            streaming, e-commerce, and regional content that require Japan IP.
+  # Source: source/geo-jp file from domain-db repository
+  # Examples: netflix.jp, amazon.co.jp, rakuten.co.jp
+  # Added: 2024-01 (Initial pipeline setup)
+  - name: "geo-jp"
+    enabled: true
+    priority: high
+    description: "Geo-restricted Japanese services and content"
+    use_cases:
+      - "Accessing Japanese streaming services (Netflix JP, Hulu JP)"
+      - "Japanese e-commerce sites (Amazon.co.jp, Rakuten)"
+      - "Regional content and services"
+      - "Japanese government portals"
+    source_file: "source/geo-jp"
+
+  # TEMPLATE FOR NEW CATEGORIES:
+  # - name: "category-name"
+  #   enabled: true
+  #   priority: high|medium|low
+  #   description: "Brief description"
+  #   source_file: "path/to/source/file"
+  #   use_cases:
+  #     - "Use case 1"
+  #   notes: "Special considerations"
+  #   added_date: "YYYY-MM"
+  #   added_by: "GitHub username or PR number"
+
+# =============================================================================
+# CATEGORY PRIORITY LEVELS
+# =============================================================================
+#
+# - high:   Critical services requiring Japan routing (banks, geo-restricted content)
+# - medium: Important but not critical (NTP servers, regional services)
+# - low:    Optional or convenience categories
+#
+# Priority affects:
+#   - Order of processing in the pipeline
+#   - Failure handling (high priority failures block release)
+#   - Documentation prominence
+#
+# =============================================================================
+
+# Pipeline Configuration
+pipeline_config:
+  # Fail the build if any enabled high-priority category fails to fetch
+  fail_on_high_priority_error: true
+  
+  # Warn but continue if medium/low priority categories fail
+  warn_on_medium_priority_error: true
+  
+  # Minimum number of domains required per category to pass quality gate
+  min_domains_per_category: 1
+  
+  # Maximum allowed duplicate domains across categories (warning threshold)
+  max_duplicate_domains: 10
+  
+  # Validate domain syntax before compilation
+  validate_domain_syntax: true
+
+# Metadata
+metadata:
+  last_updated: "2024-01-15"
+  schema_version: "1.0"
+  maintainer: "OneXray Japan GeoData Pipeline"
+  contact: "https://github.com/xgatsby/onexray-assets/issues"

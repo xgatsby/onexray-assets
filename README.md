@@ -17,9 +17,15 @@
 
 ### 1. Setup
 ```bash
+<<<<<<< HEAD
 cd onexray-assets
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+=======
+cd d:\GeoIP&GeoSites_db\onexray-assets
+python -m venv .venv
+.venv\Scripts\activate
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 pip install -r requirements.txt
 ```
 
@@ -27,8 +33,13 @@ pip install -r requirements.txt
 ```bash
 cd scripts/jp
 python normalize_geoip.py \
+<<<<<<< HEAD
   --input "/path/to/geolocationDBIPv4.csv" \
   --output "../../build/jp/normalized/dbip-jp.txt"
+=======
+  --input "d:\GeoIP&GeoSites_db\Database\geolocationDBIPv4.csv" \
+  --output "..\..\build\jp\normalized\dbip-jp.txt"
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 ```
 
 ### 3. Output
@@ -120,6 +131,11 @@ onexray-assets/
 
 - **[USAGE.md](USAGE.md)** - Detailed usage instructions
 - **[PROJECT_STATUS.md](PROJECT_STATUS.md)** - Complete project status
+<<<<<<< HEAD
+=======
+- **[.kiro/specs/onexray-japan-geodata-pipeline/design.md](.kiro/specs/onexray-japan-geodata-pipeline/design.md)** - Technical design
+- **[.kiro/specs/onexray-japan-geodata-pipeline/tasks.md](.kiro/specs/onexray-japan-geodata-pipeline/tasks.md)** - Task breakdown
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 
 ## Monthly Updates
 
@@ -128,7 +144,11 @@ onexray-assets/
 # https://db-ip.com/db/download/ip-to-country-lite
 
 # 2. Replace database file
+<<<<<<< HEAD
 cp new-database.csv /path/to/geolocationDBIPv4.csv
+=======
+copy new-database.csv "d:\GeoIP&GeoSites_db\Database\geolocationDBIPv4.csv"
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 
 # 3. Re-run pipeline
 python scripts/jp/normalize_geoip.py
@@ -187,10 +207,18 @@ python scripts/jp/normalize_geoip.py
 - URL: https://db-ip.com/db/download/ip-to-country-lite
 - License: CC BY 4.0
 - Update: Monthly
+<<<<<<< HEAD
 
 ## License
 
 MIT License - See LICENSE file
+=======
+- Current: `d:\GeoIP&GeoSites_db\Database\geolocationDBIPv4.csv`
+
+## License
+
+[Specify your license here]
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 
 ## Contributing
 
@@ -198,9 +226,18 @@ Currently in development. Phase 1 complete. See `PROJECT_STATUS.md` for details.
 
 ## Support
 
+<<<<<<< HEAD
 **Issues:** Open an issue on GitHub
+=======
+**Issues:** See `.kiro/specs/onexray-japan-geodata-pipeline/` for specs  
+**Database:** `d:\GeoIP&GeoSites_db\Database\`  
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)
 **Output:** `build/jp/normalized/dbip-jp.txt`
 
 ---
 
+<<<<<<< HEAD
 **TL;DR:** Run `python scripts/jp/normalize_geoip.py` to get 9,604 validated Japan CIDRs. Ready to use. ✅
+=======
+**TL;DR:** Run `python scripts/jp/normalize_geoip.py` to get 9,604 validated Japan CIDRs. Ready to use. ✅
+>>>>>>> 779063c (feat: Complete Phase 1 - GeoIP Normalization Pipeline)

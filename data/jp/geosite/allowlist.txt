@@ -1,0 +1,6 @@
+# V2Fly domain-list-community approved categories for jp category
+# Each line contains one category name from https://github.com/v2fly/domain-list-community
+# New additions require review and approval via Pull Request
+
+category-bank-jp
+category-ntp-jp
